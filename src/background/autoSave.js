@@ -1,17 +1,16 @@
 import browser from "webextension-polyfill";
-import uuidv4 from "uuid/v4";
+import { v4 as uuidv4 } from "uuid";
 import log from "loglevel";
 import { openSession } from "./open.js";
-import { getSessionsByTag } from "./tag.js";
-import { loadCurrentSession, saveCurrentSession, saveSession, removeSession } from "./save.js";
+import { getSessionsByTag, getLatestSessionByTag } from "./tag.js";
+import { loadCurrentSession, saveSession, removeSession } from "./save.js";
 import { getSettings } from "src/settings/settings";
-import ignoreUrls from "./ignoreUrls";
-import { IsTracking, updateTrackingSession } from "./track.js";
+import { getTrackingInfo, updateTrackingSession } from "./track.js";
+import { init } from "./background.js";
 
 const logDir = "background/autoSave";
-let autoSaveTimer;
 
-const autoSaveRegular = async () => {
+export const autoSaveRegular = async () => {
   log.info(logDir, "autoSaveRegular()");
   try {
     const name = getSettings("useTabTitleforAutoSave")
@@ -32,22 +31,15 @@ const autoSaveRegular = async () => {
   }
 };
 
-function startAutoSave() {
-  log.log(logDir, "startAutoSave()");
-  autoSaveTimer = setInterval(autoSaveRegular, getSettings("autoSaveInterval") * 60 * 1000);
-}
-
-function stopAutoSave() {
-  clearInterval(autoSaveTimer);
-}
-
-//定期保存の設定が変更されたときにセット
-export function setAutoSave(changes, areaName) {
+//定期保存の設定が変更されたとき、起動・インストール時に自動保存のアラームをセット
+export async function setAutoSave(changes, areaName) {
   if (isChangeAutoSaveSettings(changes, areaName)) {
-    log.info(logDir, "setAutoSave()", changes, areaName);
-    stopAutoSave();
+    await browser.alarms.clear("autoSaveRegular");
     if (!getSettings("ifAutoSave")) return;
-    startAutoSave();
+    log.info(logDir, "setAutoSave");
+    browser.alarms.create("autoSaveRegular", {
+      periodInMinutes: Number(getSettings("autoSaveInterval"))
+    });
   }
 }
 
@@ -58,8 +50,8 @@ function isChangeAutoSaveSettings(changes, areaName) {
   const oldValue = changes.Settings.oldValue;
   const newValue = changes.Settings.newValue;
   return (
-    oldValue.ifAutoSave != newValue.ifAutoSave ||
-    oldValue.autoSaveInterval != newValue.autoSaveInterval
+    oldValue?.ifAutoSave != newValue.ifAutoSave ||
+    oldValue?.autoSaveInterval != newValue.autoSaveInterval
   );
 }
 
@@ -68,25 +60,30 @@ const updateTemp = async () => {
   try {
     const name = await getCurrentTabName();
     let session = await loadCurrentSession(name, ["temp"], "default");
-    const tempSessions = await getSessionsByTag("temp");
+    const tempSession = await getLatestSessionByTag("temp");
 
     //現在のセッションをtempとして保存
-    if (tempSessions[0]) session.id = tempSessions[0].id;
+    if (tempSession) session.id = tempSession.id;
     await saveSession(session, false);
 
-    if (IsTracking) updateTrackingSession(session);
+    const { isTracking } = await getTrackingInfo();
+    if (isTracking) updateTrackingSession(session);
   } catch (e) {
     log.error(logDir, "updateTemp()", e);
   }
 };
 
+// NOTE: updateTempTimerは、updateTempを呼びすぎないためのバッファとして利用している
+// ブラウザ起動時とタブの変更直後に呼び出されるので、setTimeoutの完了前にserviceWorkerが停止することはなく、問題なく実行される想定
 let updateTempTimer;
-export const setUpdateTempTimer = () => {
+export const setUpdateTempTimer = async () => {
+  await init();
+  const { isTracking } = await getTrackingInfo();
   if (
     !getSettings("ifAutoSaveWhenClose") &&
     !getSettings("ifAutoSaveWhenExitBrowser") &&
     !getSettings("ifOpenLastSessionWhenStartUp") &&
-    !IsTracking
+    !isTracking
   )
     return;
 
@@ -111,21 +108,29 @@ export const autoSaveWhenOpenInCurrentWindow = async () => {
 };
 
 export const autoSaveWhenWindowClose = async removedWindowId => {
+  await init();
   if (!getSettings("ifAutoSaveWhenClose")) return;
   log.info(logDir, "autoSaveWhenWindowClose()", removedWindowId);
 
-  const tempSessions = await getSessionsByTag("temp");
-  if (!tempSessions[0]) return;
+  const tempSession = await getLatestSessionByTag("temp");
+  if (!tempSession) return;
 
-  let session = tempSessions[0];
+  let session = tempSession;
   for (const windowId in session.windows) {
     if (windowId != removedWindowId) {
       delete session.windows[windowId];
       delete session.windowsInfo[windowId];
     }
   }
+  const removedWindow = session.windows[removedWindowId];
+  if (removedWindow == undefined) return;
+
+  const tabsNumber = Object.keys(removedWindow).length;
+  const minTabs = getSettings("autoSaveWhenCloseMinTabs")
+  if (tabsNumber < minTabs) return;
+
   if (getSettings("useTabTitleforAutoSave")) {
-    const activeTab = Object.values(session.windows[removedWindowId]).find(tab => tab.active);
+    const activeTab = Object.values(removedWindow).find(tab => tab.active);
     session.name = activeTab.title;
   } else {
     session.name = browser.i18n.getMessage("winCloseSessionName");
@@ -134,7 +139,7 @@ export const autoSaveWhenWindowClose = async removedWindowId => {
   session.tag = ["winClose"];
   session.id = uuidv4();
   session.windowsNumber = 1;
-  session.tabsNumber = Object.keys(session.windows[removedWindowId]).length;
+  session.tabsNumber = tabsNumber;
 
   await saveSession(session);
 
@@ -143,11 +148,11 @@ export const autoSaveWhenWindowClose = async removedWindowId => {
 };
 
 export const autoSaveWhenExitBrowser = async () => {
-  const tempSessions = await getSessionsByTag("temp");
-  if (!tempSessions[0]) return;
+  const tempSession = await getLatestSessionByTag("temp");
+  if (!tempSession) return;
   log.info(logDir, "autoSaveWhenExitBrowser()");
 
-  let session = tempSessions[0];
+  let session = tempSession;
   if (!getSettings("useTabTitleforAutoSave"))
     session.name = browser.i18n.getMessage("browserExitSessionName");
   session.tag = ["browserExit"];
@@ -167,10 +172,10 @@ export const openLastSession = async () => {
   log.info(logDir, "openLastSession()");
 
   const currentWindows = await browser.windows.getAll();
-  const browserExitSessions = await getSessionsByTag("browserExit");
-  if (!browserExitSessions[0]) return;
+  const browserExitSession = await getLatestSessionByTag("browserExit");
+  if (!browserExitSession) return;
 
-  await openSession(browserExitSessions[0], "openInNewWindow");
+  await openSession(browserExitSession, "openInNewWindow");
 
   for (const window of currentWindows) {
     await browser.windows.remove(window.id);

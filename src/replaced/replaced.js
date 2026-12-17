@@ -34,7 +34,10 @@ document.head.insertAdjacentHTML(
   "beforeend",
   `<link rel="shortcut icon" href="${sanitaize.encode(parameter.favIconUrl)}">`
 );
-document.body.dataset.theme = parameter.theme || "light";
+const theme = ["light", "dark", "system"].includes(parameter.theme)
+  ? parameter.theme
+  : "light";
+document.body.classList.add(theme + "-theme");
 
 const copy = () => {
   const url = document.querySelector(".replacedUrl");
@@ -47,9 +50,8 @@ document.querySelector(".copyButton").onclick = copy;
 document.querySelector(".copyButton").innerText = browser.i18n.getMessage("copyUrlLabel");
 
 if (parameter.state == "open_faild") {
-  document.getElementsByClassName("replacedPageMessage")[0].innerText = browser.i18n.getMessage(
-    "replacedPageMessage"
-  );
+  document.getElementsByClassName("replacedPageMessage")[0].innerText =
+    browser.i18n.getMessage("replacedPageMessage");
 }
 
 function returnReplaceParameter(url) {

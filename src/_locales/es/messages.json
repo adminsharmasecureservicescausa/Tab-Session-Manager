@@ -33,7 +33,7 @@
     "message": "Guardad sólo la ventana actual"
   },
   "categoryFilterLabel": {
-    "message": "Filtro de categorías"
+    "message": "Filtro por categorías"
   },
   "sortLabel": {
     "message": "Ordenar"
@@ -42,10 +42,10 @@
     "message": "Todo"
   },
   "displayUserLabel": {
-    "message": "Guardado de usuario"
+    "message": "Guardar usuario"
   },
   "displayAutoLabel": {
-    "message": "Guardar automáticamente"
+    "message": "Guardado automático"
   },
   "newestLabel": {
     "message": "Más reciente"
@@ -58,6 +58,12 @@
   },
   "zToALabel": {
     "message": "Z-A"
+  },
+  "tabsDesLabel": {
+    "message": "Más pestañas"
+  },
+  "tabsAscLabel": {
+    "message": "Menos pestañas"
   },
   "searchBarPlaceholder": {
     "message": "Buscar por nombre de sesión o pestaña"
@@ -81,22 +87,22 @@
     "message": "Sesión eliminada."
   },
   "sessionWindowDeletedLabel": {
-    "message": "Sesión de ventana eliminada."
+    "message": "Sesión en ventana eliminada."
   },
   "sessionTabDeletedLabel": {
-    "message": "Sesión de pestaña eliminada."
+    "message": "Sesión en pestaña eliminada."
   },
   "restoreSessionLabel": {
     "message": "Restaurar"
   },
   "failedDeleteSessionLabel": {
-    "message": "Error al eliminar la sesión."
+    "message": "Error al eliminar sesión."
   },
   "failedDeleteSessionWindowLabel": {
-    "message": "Error al eliminar sesión de ventana."
+    "message": "Error al eliminar sesión en ventana."
   },
   "failedDeleteSessionTabLabel": {
-    "message": "Error al eliminar sesión de pesataña."
+    "message": "Error al eliminar sesión en pestaña."
   },
   "sessionSavedLabel": {
     "message": "Sesión guardada."
@@ -120,7 +126,7 @@
     "message": "Quitar etiqueta"
   },
   "inputTagLabel": {
-    "message": "Introduzca el nombre de la etiqueta"
+    "message": "Introduzca nombre de etiqueta"
   },
   "detailLabel": {
     "message": "Detalles"
@@ -141,7 +147,7 @@
     "message": "No hay ninguna sesión."
   },
   "letsSaveLabel": {
-    "message": "Vamos a guardar la sesión haciendo clic en el botón inferior derecho."
+    "message": "Guardar sesión haciendo clic en el botón inferior derecho."
   },
   "noResultLabel": {
     "message": "No se encontraron resultados."
@@ -150,7 +156,7 @@
     "message": "No ha seleccionado sesión."
   },
   "menuLabel": {
-    "message": "Menú"
+    "message": "Menu"
   },
   "closeMenuLabel": {
     "message": "Cerrar menú"
@@ -201,10 +207,10 @@
     "message": "Hacer una copia de la sesión"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Rastrear cambios en la ventana"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "Eliminar rastreo"
   },
   "registerStartupLabel": {
     "message": "Registrar en arranque"
@@ -246,7 +252,7 @@
     "message": "Navegador cerrado"
   },
   "regularSaveSessionNameShort": {
-    "message": "Regularly"
+    "message": "Regularmente"
   },
   "settingsLabel": {
     "message": "Ajustes"
@@ -291,10 +297,10 @@
     "message": "No se muestra el favicon de la ficha de carga lenta."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "Restaurar posición de la ventana"
+    "message": "Restaurar la posición de las ventanas"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Restaura la posición de la ventana y tamaño al abrir la sesión."
+    "message": "Restaurar la posición y el tamaño de las ventanas al abrir la sesión."
   },
   "startupLabel": {
     "message": "Arranque"
@@ -318,16 +324,16 @@
     "message": "No hacer nada"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Sesión de rastreo"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "Rastreo"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Rastrear ventanas recién abiertas"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Cuando se abra una nueva ventana dentro de una sesión de rastreo, inclúyala en el rastreo."
   },
   "ifAutoSaveLabel": {
     "message": "Guardar la sesión regularmente"
@@ -339,7 +345,7 @@
     "message": "Intervalo (minutos)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Valor mínimo 0.1"
+    "message": "Valor mínimo 0.5"
   },
   "autoSaveLimitLabel": {
     "message": "Guardado número máximo"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "Número máximo de sesiones guardadas de esta forma."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "Guardar la sesión al salir del navegador"
@@ -486,7 +498,7 @@
     "message": "Guardar grupos de pestañas"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Guardar y restaurar el estado de los grupos de pestañas. Para habilitar esta función, necesita instalar la siguiente extensión."
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "Para restaurar el estado del árbol, es requerido un tiempo de espera para abrir la pestaña. Incremente este valor si el árbol no se restaura correctamente."
@@ -504,7 +516,7 @@
     "message": "Habilitar sincronización en la nube (Beta)"
   },
   "enabledCloudSyncCaptionLabel": {
-    "message": "Guardar sesiones en Google DriveTM y sincronizar con otros equipos."
+    "message": "Guardar sesiones en Google Drive™ y sincronizar con otros equipos."
   },
   "syncingLabel": {
     "message": "Sincronizando"
@@ -596,11 +608,14 @@
   "darkLabel": {
     "message": "Oscuro"
   },
+  "systemLabel": {
+    "message": "System"
+  },
   "otherLabel": {
     "message": "Otros"
   },
   "isShowOptionsPageWhenUpdatedLabel": {
-    "message": "Mostrar página de configuracion cuando se actualize"
+    "message": "Mostrar página de configuración cuando se actualiza"
   },
   "isShowOptionsPageWhenUpdatedCaptionLabel": {
     "message": "Mostrar la página de opciones cuando se actualiza Tab Session Manager. Puede saber el contenido de la actualización rápidamente."
@@ -744,7 +759,7 @@
     "message": "amazon.co.jp eGift Cards"
   },
   "sponsorsLabel": {
-    "message": "Patrocinador"
+    "message": "Patrocinadores"
   },
   "addonPageLabel": {
     "message": "Página de Add-on"
@@ -753,7 +768,7 @@
     "message": "Página de extensión"
   },
   "firefoxLabel": {
-    "message": "Complemento de Firefox"
+    "message": "Complementos de Firefox"
   },
   "chromeLabel": {
     "message": "Tienda Web de Chrome"
@@ -786,7 +801,7 @@
     "message": "Esta página no puede ser abierta por Tab Session Manager."
   },
   "copyUrlLabel": {
-    "message": "Copiar dirección URL"
+    "message": "Copiar URL"
   },
   "copiedLabel": {
     "message": "Copiado."

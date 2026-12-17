@@ -5,7 +5,7 @@
 
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const ZipPlugin = require("zip-webpack-plugin");
 const path = require("path");
 const webpack = require("webpack");
@@ -34,6 +34,12 @@ const getHTMLPlugins = (browserDir, outputDir = "dev", sourceDir = "src") => [
     filename: path.resolve(__dirname, `${outputDir}/${browserDir}/replaced/replaced.html`),
     template: `${sourceDir}/replaced/index.html`,
     chunks: ["replaced"]
+  }),
+  new HtmlWebpackPlugin({
+    title: "Offscreen",
+    filename: path.resolve(__dirname, `${outputDir}/${browserDir}/offscreen/index.html`),
+    template: `${sourceDir}/offscreen/index.html`,
+    chunks: ["offscreen"]
   })
 ];
 
@@ -49,7 +55,8 @@ const getEntry = (sourceDir = "src") => {
     popup: path.resolve(__dirname, `${sourceDir}/popup/index.js`),
     options: path.resolve(__dirname, `${sourceDir}/options/index.js`),
     replaced: path.resolve(__dirname, `${sourceDir}/replaced/replaced.js`),
-    background: path.resolve(__dirname, `${sourceDir}/background/background.js`)
+    background: path.resolve(__dirname, `${sourceDir}/background/background.js`),
+    offscreen: path.resolve(__dirname, `${sourceDir}/offscreen/offscreen.js`)
   };
 };
 
@@ -116,8 +123,8 @@ const getZipPlugin = (browserDir, outputDir = "dist", exclude = "") =>
 
 const getBufferPlugin = () => [
   new webpack.ProvidePlugin({
-    Buffer: [require.resolve("buffer/"), "Buffer"],
-  }),
+    Buffer: [require.resolve("buffer/"), "Buffer"]
+  })
 ];
 
 module.exports = {

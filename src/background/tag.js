@@ -12,10 +12,7 @@ export const getValidatedTag = (tag, session) => {
   const comma = /,/g;
   const beginningAndEndSpaces = /(^( |　)*)|(( |　)*$)/g;
   const multipleSpaces = /( )+/g;
-  tag = tag
-    .replace(comma, " ")
-    .replace(beginningAndEndSpaces, "")
-    .replace(multipleSpaces, " ");
+  tag = tag.replace(comma, " ").replace(beginningAndEndSpaces, "").replace(multipleSpaces, " ");
 
   const reservedTag = [
     "regular",
@@ -43,7 +40,7 @@ export const getValidatedTag = (tag, session) => {
 
 export async function addTag(id, tag) {
   log.log(logDir, "addTag()", id, tag);
-  let session = await Sessions.get(id).catch(() => { });
+  let session = await Sessions.get(id).catch(() => {});
   if (!session) return;
 
   const validatedTag = getValidatedTag(tag, session);
@@ -55,7 +52,7 @@ export async function addTag(id, tag) {
 
 export async function removeTag(id, tag) {
   log.log(logDir, "removeTag()", id, tag);
-  let session = await Sessions.get(id).catch(() => { });
+  let session = await Sessions.get(id).catch(() => {});
   if (session == undefined) return;
 
   const isNotEqual = value => {
@@ -82,11 +79,36 @@ export async function getSessionsByTag(tag, needKeys = null) {
     return element.tag.includes(tag);
   };
 
-  let sessions = await Sessions.getAll(needKeys).catch(() => { });
+  let sessions = await Sessions.getAll(needKeys).catch(() => {});
   sessions = sessions.filter(isIncludesTag);
   sessions.sort(newestSort);
 
   return sessions;
+}
+
+export async function getLatestSessionByTag(tag) {
+  log.log(logDir, "getLatestSessionByTag()", tag);
+  const newestSort = (a, b) => {
+    return moment(b.date).unix() - moment(a.date).unix();
+  };
+  const isIncludesTag = (element, index, array) => {
+    return element.tag.includes(tag);
+  };
+
+  // Get all session keys with the necessary fields
+  const needKeys = ["id", "tag", "date"];
+  let sessionsKeyList = await Sessions.getAll(needKeys).catch(() => []);
+
+  sessionsKeyList = sessionsKeyList.filter(isIncludesTag);
+  sessionsKeyList.sort(newestSort);
+
+  if (sessionsKeyList.length === 0) return;
+  const latestSession = sessionsKeyList[0];
+
+  // Fetch the full session data for the latest session
+  let session = await Sessions.get(latestSession.id).catch(() => {});
+
+  return session;
 }
 
 export async function applyDeviceName() {
@@ -95,7 +117,7 @@ export async function applyDeviceName() {
   if (!(shouldSaveDeviceName && deviceName)) return;
   log.log(logDir, "applyDeviceName()", deviceName);
 
-  const sessions = await Sessions.getAll().catch(() => { });
+  const sessions = await Sessions.getAll().catch(() => {});
   for (let session of sessions) {
     const validatedTag = getValidatedTag(deviceName, session);
     if (validatedTag === "") continue;
