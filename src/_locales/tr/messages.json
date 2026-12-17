@@ -3,7 +3,7 @@
     "message": "Tab Session Manager"
   },
   "extDescription": {
-    "message": "Kaydedin ve pencerelerin ve sekmelerin durumunu onarın. Bu otomatik kaydetmeyi de destekler."
+    "message": "Pencerelerin ve sekmelerin durumunu kaydeder ve geri yükler. Otomatik kaydetmeyi de destekler."
   },
   "donateWithPaypalLabel": {
     "message": "Paypal ile bağış yap"
@@ -12,28 +12,28 @@
     "message": "Bağış yap"
   },
   "openSessionListInTabLabel": {
-    "message": "Oturum listesini sekmede aç"
+    "message": "Oturum listesi sekmede açılsın"
   },
   "saveLabel": {
-    "message": "Kaydet"
+    "message": "Kayıt"
   },
   "initialNameValue": {
     "message": "Geçerli oturumu kaydet"
   },
   "inputSessionNameLabel": {
-    "message": "Oturum adını girin"
+    "message": "Oturum adını yazın"
   },
   "saveSessionLabel": {
     "message": "Oturumu kaydet"
   },
   "saveAllWindowsLabel": {
-    "message": "Tüm pencereleri kaydet"
+    "message": "Tüm pencereler kaydedilsin"
   },
   "saveOnlyCurrentWindowLabel": {
-    "message": "Yalnızca mevcut pencereyi kaydet"
+    "message": "Geçerli pencere kaydedilsin"
   },
   "categoryFilterLabel": {
-    "message": "Kategori filtresi"
+    "message": "Kategori süzgeci"
   },
   "sortLabel": {
     "message": "Sırala"
@@ -42,22 +42,28 @@
     "message": "Tümü"
   },
   "displayUserLabel": {
-    "message": "Kullanıcı Kaydı"
+    "message": "Kullanıcı kaydı"
   },
   "displayAutoLabel": {
-    "message": "Otomatik Kaydet"
+    "message": "Otomatik kayıt"
   },
   "newestLabel": {
-    "message": "En yeni"
+    "message": "Yeni-eski"
   },
   "oldestLabel": {
-    "message": "En eski"
+    "message": "Eski-yeni"
   },
   "aToZLabel": {
     "message": "A-Z"
   },
   "zToALabel": {
     "message": "Z-A"
+  },
+  "tabsDesLabel": {
+    "message": "En çok sekme"
+  },
+  "tabsAscLabel": {
+    "message": "En az sekme"
   },
   "searchBarPlaceholder": {
     "message": "Oturum veya sekme adına göre ara"
@@ -69,7 +75,7 @@
     "message": "Aramayı temizle"
   },
   "open": {
-    "message": "Açık"
+    "message": "Aç"
   },
   "remove": {
     "message": "Sil"
@@ -87,31 +93,31 @@
     "message": "Oturum sekmesi silindi."
   },
   "restoreSessionLabel": {
-    "message": "Geri Yükle"
+    "message": "Geri yükle"
   },
   "failedDeleteSessionLabel": {
-    "message": "Oturum silme başarısız oldu."
+    "message": "Oturum silinemedi."
   },
   "failedDeleteSessionWindowLabel": {
-    "message": "Oturum penceresi silme başarısız oldu."
+    "message": "Oturum penceresi silinemedi."
   },
   "failedDeleteSessionTabLabel": {
-    "message": "Oturum sekmesi silme başarısız oldu."
+    "message": "Oturum sekmesi silinemedi."
   },
   "sessionSavedLabel": {
     "message": "Oturum kaydedildi."
   },
   "failedSaveSessionLabel": {
-    "message": "Oturum kaydetme başarısız oldu."
+    "message": "Oturum kaydedilemedi."
   },
   "cancelLabel": {
     "message": "Vazgeç"
   },
   "undoLabel": {
-    "message": "Geri Al"
+    "message": "Geri al"
   },
   "redoLabel": {
-    "message": "Yeniden Yap"
+    "message": "Yinele"
   },
   "addTagLabel": {
     "message": "Etiket ekle"
@@ -120,34 +126,34 @@
     "message": "Etiketi kaldır"
   },
   "inputTagLabel": {
-    "message": "Input the tag name"
+    "message": "Etiket adını yazın"
   },
   "detailLabel": {
-    "message": "Detay"
+    "message": "Ayrıntılar"
   },
   "windowLabel": {
     "message": "Pencere"
   },
   "windowsLabel": {
-    "message": "Pencereler"
+    "message": "Pencere"
   },
   "tabLabel": {
     "message": "Sekme"
   },
   "tabsLabel": {
-    "message": "Sekmeler"
+    "message": "Sekme"
   },
   "noSessionLabel": {
-    "message": "Oturum yok."
+    "message": "Herhangi bir oturum kaydı yok."
   },
   "letsSaveLabel": {
-    "message": "Sağ alttaki butona tıklayarak oturumu kaydedelim."
+    "message": "Sağ alttaki düğmeye tıklayarak oturumu kaydedelim."
   },
   "noResultLabel": {
-    "message": "Eşleşen sonuç yok."
+    "message": "Eşleşen bir sonuç yok."
   },
   "noSessionSelectedLabel": {
-    "message": "Hiçbir oturum seçilmedi."
+    "message": "Herhangi bir oturum seçilmedi."
   },
   "menuLabel": {
     "message": "Menü"
@@ -168,85 +174,85 @@
     "message": "Oturum aç"
   },
   "openInNewWindowLabel": {
-    "message": "Yeni pencerede aç"
+    "message": "Yeni pencerede açılsın"
   },
   "openInNewWindowCaptionLabel": {
-    "message": "Oturumu yeni pencerede aç."
+    "message": "Oturum yeni pencerede açılır."
   },
   "openInCurrentWindowLabel": {
-    "message": "Mevcut pencerede aç"
+    "message": "Geçerli pencerede açılsın"
   },
   "openInCurrentWindowCaptionLabel": {
-    "message": "Oturumu mevcut pencerede açın. Etkin olmayan pencereler ve tüm sekmeler kapatılır."
+    "message": "Oturum geçerli pencerede açılır. Etkin olmayan pencereler ve tüm sekmeler kapatılır."
   },
   "addToCurrentWindowLabel": {
-    "message": "Mevcut pencereye ekle"
+    "message": "Geçerli pencereye eklensin"
   },
   "addToCurrentWindowCaptionLabel": {
-    "message": "Mevcut pencereye sekmeler ekleyin. Oturum birden fazla pencere içeriyorsa, yeni pencerede açın."
+    "message": "Geçerli pencereye sekmeler eklenir. Oturumda birden fazla pencere varsa yeni pencerede açılır."
   },
   "EditSessionLabel": {
     "message": "Oturumu düzenle"
   },
   "replaceCurrentSessionLabel": {
-    "message": "Mevcut oturumla değiştir"
+    "message": "Geçerli oturumla değiştir"
   },
   "replaceCurrentWindowLabel": {
-    "message": "Mevcut pencereyle değiştir"
+    "message": "Geçerli pencereyle değiştir"
   },
   "addCurrentWindowLabel": {
-    "message": "Mevcut pencereye ekle"
+    "message": "Geçerli pencereye ekle"
   },
   "makeCopySessionLabel": {
     "message": "Oturumun kopyasını oluştur"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Pencere değişikliklerini izle"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "İzlemeyi sil"
   },
   "registerStartupLabel": {
-    "message": "Başlangıç için kaydolun"
+    "message": "Başlangıca ekle"
   },
   "removeStartupLabel": {
     "message": "Başlangıçtan kaldır"
   },
   "editWindowLabel": {
-    "message": "Edit a window"
+    "message": "Pencereyi düzenle"
   },
   "addCurrentTabLabel": {
-    "message": "Add current tab"
+    "message": "Geçerli sekmeyi ekle"
   },
   "errorLabel": {
     "message": "Hata"
   },
   "indexedDBErrorLabel": {
-    "message": "IndexedDB tarayıcınızda mevcut değil."
+    "message": "IndexedDB tarayıcınızda kullanılamıyor."
   },
   "reloadExtensionLabel": {
-    "message": "Uzantıyı yeniden yükle"
+    "message": "Eklentiyi yeniden yükle"
   },
   "howToSolveLabel": {
     "message": "Bu sorun nasıl çözülür"
   },
   "winCloseSessionName": {
-    "message": "Otomatik Kayıt - Pencere kapatıldığında"
+    "message": "Otomatik kayıt - Pencere kapatılmış"
   },
   "browserExitSessionName": {
-    "message": "Otomatik Kayıt - Tarayıcı kapatıldığında"
+    "message": "Otomatik kayıt - Tarayıcı kapatılmış"
   },
   "regularSaveSessionName": {
-    "message": "Otomatik Kayıt - Düzenli olarak"
+    "message": "Otomatik kayıt - Düzenli kayıt"
   },
   "winCloseSessionNameShort": {
-    "message": "Window closed"
+    "message": "Pencere kapatıldığında"
   },
   "browserExitSessionNameShort": {
-    "message": "Browser exited"
+    "message": "Tarayıcıdan çıkıldığında"
   },
   "regularSaveSessionNameShort": {
-    "message": "Regularly"
+    "message": "Düzenli olarak"
   },
   "settingsLabel": {
     "message": "Ayarlar"
@@ -258,253 +264,259 @@
     "message": "Kısayollar"
   },
   "informationLabel": {
-    "message": "Bilgi"
+    "message": "Bilgiler"
   },
   "generalLabel": {
     "message": "Genel"
   },
   "autoSaveLabel": {
-    "message": "Otomatik kaydet"
+    "message": "Otomatik kayıt"
   },
   "styleLabel": {
-    "message": "Biçim"
+    "message": "Biçem"
   },
   "ifOpenNewWindowLabel": {
-    "message": "Yeni penceredeki açık oturumlar"
+    "message": "Oturum yeni pencerede açılsın"
   },
   "ifOpenNewWindowCaptionLabel": {
-    "message": "Seçili değilse, oturum mevcut pencerenin üzerine yazar."
+    "message": "İşaretlenmediğinde oturum geçerli pencerenin üzerine yazılır."
   },
   "ifLazyLoadingLabel": {
-    "message": "Sekme yavaş yükleniyor"
+    "message": "Sekme yavaş yüklensin"
   },
   "ifLazyLoadingCaptionLabel": {
-    "message": "Bir oturum açıldığında, her sayfanın içeriği siz sekme seçene kadar yüklenmez.<br>Eğer seçilmezse, oturum geri yüklendiğinde bellek kullanımı büyük ölçüde artar."
+    "message": "Bir oturum açıldığında, sayfaların içeriği siz sekmeleri seçene kadar yüklenmez.<br>İşaretlenmediğinde, oturum geri yüklendiğinde bellek kullanımı büyük ölçüde artar."
   },
   "isUseDiscardedLabel": {
-    "message": "Use the \"discarded\" property for lazy loading"
+    "message": "Yavaş yükleme için \"discarded\" özelliği kullanılsın"
   },
   "isUseDiscardedCaptionLabel": {
-    "message": "Bu seçeneğin etkinleştirilmesi, sekmeleri açarken performansı artıracaktır."
+    "message": "Sekmelerin açılma başarımını artırır."
   },
   "isUseDiscardedCaption2Label": {
-    "message": "Geç yükleme sekmesinin favicon'u görüntülenmez."
+    "message": "Yavaş yüklenen sekmede site simgesi görüntülenmez."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "Pencere konumunu geri yükle"
+    "message": "Pencere konumu geri yüklensin"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Oturumu açarken pencerenin konumunu ve boyutunu geri yükleyin."
+    "message": "Oturum açılırken pencerenin konumu ve boyutu geri yüklenir."
   },
   "startupLabel": {
     "message": "Başlangıç"
   },
   "startupBehaviorLabel": {
-    "message": "Tarayıcıyı başlatırkenki davranış"
+    "message": "Tarayıcıyı başlatma davranışı"
   },
   "openPreviousSessionLabel": {
-    "message": "Önceki oturumu aç"
+    "message": "Önceki oturum açılsın"
   },
   "openPreviousSessionCaptionLabel": {
-    "message": "En son kapatılan oturumu açın."
+    "message": "Son kapatılan oturum açılır."
   },
   "openStartupSessionLabel": {
-    "message": "Başlangıç oturumunu aç"
+    "message": "Başlangıç oturumu açılsın"
   },
   "openStartupSessionCaptionLabel": {
-    "message": "Başlangıç için kaydedilen oturumları açın. Oturum listesindeki menüden başlangıç için kayıt olabilirsiniz."
+    "message": "Başlangıca kaydedilmiş oturumlar açılır. Oturum listesindeki menüden başlangıçta açılacakları belirleyebilirsiniz."
   },
   "DoNothingLabel": {
-    "message": "Hiç bir şey yapma"
+    "message": "Hiç bir şey yapılmasın"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Oturum izleme"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "İzleme"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Yeni açılan pencereler izlensin"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Bir izleme oturumunda yeni bir pencere açıldığında, o da izlemeye katılır."
   },
   "ifAutoSaveLabel": {
-    "message": "Oturumu düzenli olarak kaydet"
+    "message": "Oturum düzenli olarak kaydedilsin"
   },
   "ifAutoSaveCaptionLabel": {
-    "message": "Her dizi zamanında oturumu kaydet."
+    "message": "Oturum her X dakikada bir kaydedilir."
   },
   "autoSaveIntervalLabel": {
-    "message": "Aralık(dakika)"
+    "message": "Aralık (dakika)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Minimum değer 0.1"
+    "message": "En küçük değer 0.5 olabilir"
   },
   "autoSaveLimitLabel": {
-    "message": "Maksimum sayı kaydedildi"
+    "message": "Kaydedilecek en fazla oturum sayısı"
   },
   "autoSaveLimitCaptionLabel": {
-    "message": "Bu şekilde kaydedilen maksimum oturum."
+    "message": "Bu yöntemle kaydedilecek en fazla oturum sayısını yazın."
   },
   "ifAutoSaveWhenCloseLabel": {
-    "message": "Pencere kapandığında oturumu kaydet"
+    "message": "Pencere kapatıldığında oturum kaydedilsin"
   },
   "ifAutoSaveWhenCloseCaptionLabel": {
-    "message": "Yalnızca bir kapalı pencere içeren oturumu kaydedin."
+    "message": "Yalnızca bir kapatılmış pencere bulunan oturum kaydedilir."
   },
   "autoSaveWhenCloseLimitLabel": {
-    "message": "Kaydedilen maksimum sayı"
+    "message": "Kaydedilecek en fazla oturum sayısı"
   },
   "autoSaveWhenCloseCaptionLabel": {
-    "message": "Bu şekilde kaydedilen maksimum sayı."
+    "message": "Bu yöntemle kaydedilecek en fazla oturum sayısını yazın."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "En az sekme sayısı"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "Bir pencere kapatıldığında, yalnızca en az bu kadar sekmesi varsa otomatik olarak kaydedilir."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
-    "message": "Tarayıcıdan çıkarken oturumu kaydedin"
+    "message": "Tarayıcıdan çıkılırken oturum kaydedilsin"
   },
   "ifAutoSaveWhenExitBrowserCaptionLabel": {
-    "message": "Arka arkaya kapatılmış birden çok pencere içeren oturumu kaydedin."
+    "message": "Arka arkaya birkaç pencerenin kapatıldığı oturum kaydedilir."
   },
   "autoSaveWhenExitBrowserLimitLabel": {
-    "message": "Maksimum sayı Kaydedildi"
+    "message": "Kaydedilecek en fazla oturum sayısı"
   },
   "autoSaveWhenExitBrowserCaptionLabel": {
-    "message": "Kaydedilen maksimum oturum sayısı (bu şekilde)."
+    "message": "Bu yöntemle kaydedilecek en fazla oturum sayısını yazın."
   },
   "useTabTitleforAutoSaveLabel": {
-    "message": "Otomatik kaydedilen oturum adı için sayfa başlığını kullan"
+    "message": "Otomatik kaydedilen oturum adı için sayfa başlığı kullanılsın"
   },
   "useTabTitleforAutoSaveCaptionLabel": {
-    "message": "Bir oturumu otomatik olarak kaydederken, oturum adı olarak açılan sayfanın başlığını kullan."
+    "message": "Bir oturum otomatik olarak kaydedildiğinde oturum adı olarak açılmış sayfanın başlığı kullanılır."
   },
   "backupLabel": {
     "message": "Yedek"
   },
   "ifBackupLabel": {
-    "message": "Yedeklemeyi kaydet"
+    "message": "Yedek kaydedilsin"
   },
   "ifBackupCaptionLabel": {
-    "message": "Tarayıcı başladığında, oturumlardan oluşan bir yedekleme dosyası oluşturun ve bunu indirme klasörüne kaydedin."
+    "message": "Tarayıcı başlatıldığında, oturumların bulunduğu bir yedek dosyası oluşturulur ve bu dosya indirmeler klasörüne kaydedilir."
   },
   "individualBackupLabel": {
-    "message": "Individual backup"
+    "message": "Bireysel yedekleme"
   },
   "individualBackupCaptionLabel": {
-    "message": "Each session is saved in an individual file.<br>If unchecked, all sessions will be saved as a single file, which may overwhelm your storage space."
+    "message": "Her oturum ayrı bir dosyaya kaydedilir.<br>İşaretlenmezse, tüm oturumlar tek bir dosya olarak kaydedilir ve bu da depolama alanınızı doldurabilir."
   },
   "backupFolderLabel": {
-    "message": "Konumu kaydet"
+    "message": "Kayıt konumu"
   },
   "backupFolderCaptionLabel": {
-    "message": "Yedekleme dosyasını kaydetmek için klasörü belirtin. Kaydetme konumu, tarayıcı indirme klasörünün altındaki klasörle sınırlıdır."
+    "message": "Yedekleme dosyasının kaydedileceği klasörü belirtin. Kayıt konumu, tarayıcı indirme klasörünün altındaki klasörle sınırlıdır."
   },
   "downloadFolderLabel": {
     "message": "İndirme klasörü"
   },
   "backupFilesLimitLabel": {
-    "message": "En fazla kayıtlı yedekleme sayısı"
+    "message": "Kaydedilebilecek en fazla yedek sayısını yazın"
   },
   "backupFilesLimitCaptionLabel": {
-    "message": "Yedeklemelerin sayısı bu değeri aştığında, en eskiden başlayıp yukarı doğru silinirler."
+    "message": "Yedek sayısı bu değeri aştığında, en eskiden başlayarak silinir."
   },
   "dateFormatLabel": {
-    "message": "Tarih formatı"
+    "message": "Tarih biçimi"
   },
   "dateFormatCaptionLabel": {
-    "message": "Örn YYYY.MM.DD HH:mm:ss"
+    "message": "Örnek: YYYY.MM.DD HH:mm:ss"
   },
   "ifSavePrivateWindowLabel": {
-    "message": "Gizli pencereyi kaydet"
+    "message": "Gizli pencere kaydedilsin"
   },
   "ignoreUrlListLabel": {
-    "message": "Oturumu kaydederken göz ardı edilecek URL listesi"
+    "message": "Oturumu kaydederken yok sayılacak adres listesi"
   },
   "ignoreUrlListCaptionLabel": {
-    "message": "Sekme URL'si listeyle eşleşirse, oturumda kaydedilmez. Liste \"*\" joker karakterlere izin verir."
+    "message": "Sekme adresi listeyle eşleşirse, oturuma kaydedilmez. Listede \"*\" genel arama karakteri kullanılabilir."
   },
   "shouldSaveDeviceNameLabel": {
-    "message": "Cihaz adını oturuma kaydet"
+    "message": "Aygıt adı oturuma kaydedilsin"
   },
   "shouldSaveDeviceNameCaptionLabel": {
-    "message": "Bir oturumu kaydederken cihaz adını etiket olarak ekleyin. Bulut senkronizasyonunu kullanırken, onu diğer cihazlardaki oturumlardan ayırt edebilirsiniz."
+    "message": "Bir oturumu kaydedilirken aygıt adı etiket olarak eklenir. Bulut eşitlemesi kullanılırken, aygıtların ayırt edilebilmesini sağlar."
   },
   "deviceNameLabel": {
-    "message": "Cihaz ismi"
+    "message": "Aygıt adı"
   },
   "deviceNameCaptionLabel": {
-    "message": "Bu cihazın adını belirtin."
+    "message": "Bu aygıt için bir ad yazın."
   },
   "applyDeviceNameLabel": {
-    "message": "Cihaz adını mevcut oturumlara uygulayın"
+    "message": "Aygıt adı geçerli oturumlara eklensin"
   },
   "applyDeviceNameCaptionLabel": {
-    "message": "Cihaz adını tüm kayıtlı oturumlara ekleyin."
+    "message": "Aygıtın adı tüm kayıtlı oturumlara eklenir."
   },
   "applyDeviceNameButtonLabel": {
-    "message": "Cihaz adını uygulayın"
+    "message": "Aygıt adını ekle"
   },
   "applyDeviceNameConfirmLabel": {
-    "message": "Cihaz adı tüm oturumlara uygulansın mı?"
+    "message": "Aygıt adı tüm oturumlara uygulansın mı?"
   },
   "compressFaviconUrlLabel": {
-    "message": "Compress favicons"
+    "message": "Site simgeleri sıkıştırılsın"
   },
   "compressFaviconUrlCaptionLabel": {
-    "message": "Compress the favicons when saving a session."
+    "message": "Oturum kaydedilirken site simgeleri sıkıştırılır."
   },
   "compressAllSessionsLabel": {
-    "message": "Compress all sessions"
+    "message": "Tüm oturumlar sıkıştırılsın"
   },
   "compressAllSessionsCaptionLabel": {
-    "message": "Compress the favicons of all currently saved sessions. This will save memory usage and speed up session loading."
+    "message": "Şu anda kayıtlı tüm oturumların site simgeleri sıkıştırılır. Bellek kullanımından kazanç sağlayarak oturumun yüklemesini hızlandırır."
   },
   "compressLabel": {
-    "message": "Compress"
+    "message": "Sıkıştır"
   },
   "compressAllSessionsConfirmLabel": {
-    "message": "Compress all sessions?"
+    "message": "Tüm oturumlar sıkıştırılsın mı?"
   },
   "compressingLabel": {
-    "message": "Compressing..."
+    "message": "Sıkıştırılıyor..."
   },
   "compressionCompleteLabel": {
-    "message": "Compression completed."
+    "message": "Sıkıştırma tamamlandı."
   },
   "ifSavePrivateWindowCaptionLabel": {
-    "message": "Eğer işaretli değilse, oturumu kaydederken gizli pencereyi yok sayar."
+    "message": "İşaretlenmediğinde, oturum kaydedilirken gizli pencere yok sayılır."
   },
   "ifSupportTstLabel": {
-    "message": "Ağaç Stili Sekmeyi Destekler"
+    "message": "Ağaç biçiminde sekmeyi destekler"
   },
   "ifSupportTstCaptionLabel": {
-    "message": "Restore tree state of Tree Style Tab.<br>When this option is enabled, it takes time to restore the session."
+    "message": "Ağaç biçimi sekmesinin ağaç durumunu geri yükler.<br>Bu seçenek etkinleştirildiğinde, oturumu geri yüklemek zaman alır."
   },
   "tstDelayLabel": {
-    "message": "Ağaç restorasyonunda gecikme (milisaniye)"
+    "message": "Ağaç geri yükleme gecikmesi (milisaniye)"
   },
   "saveTabGroupsLabel": {
-    "message": "Save tab groups"
+    "message": "Sekme gruplarını kaydet"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Save and restore the state of tab groups. To enable this feature, you need to install the following extension."
+    "message": "Sekme gruplarının durumunu kaydeder ve geri yükler."
   },
   "tstDelayCaptionLabel": {
-    "message": "Ağacın durumunu geri yüklemek için sekmeyi açmak için bekleme süresi gerekiyor. Ağaç düzgün şekilde geri yüklenmezse bu değeri artırın."
+    "message": "Ağacın durumunu geri yüklemek için sekmeyi açarken bekleme süresi gereklidir. Ağaç düzgün şekilde geri yüklenmezse bu değeri artırın."
   },
   "truncateTitleLabel": {
-    "message": "Oturum adını tek satırda görüntüle"
+    "message": "Oturum adı tek satırda görüntülensin"
   },
   "truncateTitleCaptionLabel": {
-    "message": "Oturum listesindeki oturum adı tek bir satırdan uzunsa, tek satır üzerinde kısaltılır ve görüntülenir."
+    "message": "Oturum listesindeki oturum adı tek bir satırdan uzunsa, tek satır olarak kısaltılır ve görüntülenir."
   },
   "cloudSyncLabel": {
-    "message": "Bulut Senkronizasyonu"
+    "message": "Bulut eşitlemesi"
   },
   "enabledCloudSyncLabel": {
-    "message": "Bulut senkronizasyonunu etkinleştirin (Beta)"
+    "message": "Bulut eşitlemesi kullanılsın (Beta)"
   },
   "enabledCloudSyncCaptionLabel": {
-    "message": "Oturumları Google Drive™'a kaydedin ve diğer bilgisayarlarla senkronize edin."
+    "message": "Oturumlar Google Drive™ üzerine kaydedilir ve diğer bilgisayarlarla eşitlenir."
   },
   "syncingLabel": {
     "message": "Eşitleniyor"
@@ -522,52 +534,52 @@
     "message": "Eşitleme tamamlandı."
   },
   "signInRequiredLabel": {
-    "message": "Requires sign in for cloud sync."
+    "message": "Bulut eşitlemesi için oturum açmalısınız."
   },
   "signInLabel": {
     "message": "Oturum aç"
   },
   "signOutLabel": {
-    "message": "Oturumu Kapat"
+    "message": "Oturumu kapat"
   },
   "enabledAutoSyncLabel": {
-    "message": "Automatically sync"
+    "message": "Otomatik olarak eşitlensin"
   },
   "enabledAutoSyncCaptionLabel": {
-    "message": "Execute cloud sync when the browser is launched and when the session is saved."
+    "message": "Tarayıcı başlatıldığında ve oturum kaydedildiğinde bulut eşitlemesi yapılır."
   },
   "includesAutoSaveToSyncLabel": {
-    "message": "Otomatik kaydetme oturumlarını senkronize et"
+    "message": "Otomatik kaydedilen oturumlar eşitlensin"
   },
   "includesAutoSaveToSyncCaptionLabel": {
-    "message": "Bulut senkronizasyonunda otomatik kaydetme oturumlarını yükleyin / indirin."
+    "message": "Bulut eşitlemesinde otomatik olarak kaydedilmiş oturumlar yüklenir ya da indirilir."
   },
   "popupLabel": {
-    "message": "Açılır pencere (popup)"
+    "message": "Açılan pencere"
   },
   "openButtonBehaviorLabel": {
-    "message": "Aç tuşu davranışı"
+    "message": "Aç düğmesinin davranışı"
   },
   "openButtonBehaviorCaptionLabel": {
-    "message": "Aç tuşunun varsayılan davranışını seçin."
+    "message": "Aç düğmesinin varsayılan davranışını seçin."
   },
   "saveButtonBehaviorLabel": {
-    "message": "Kaydet tuşunun davranışı"
+    "message": "Kaydet düğmesinin davranışı"
   },
   "saveButtonBehaviorCaptionLabel": {
-    "message": "Kaydet tuşunun varsayılan davranışını seçin."
+    "message": "Kaydet düğmesinin varsayılan davranışını seçin."
   },
   "isShowOpenButtonsLabel": {
-    "message": "Oturum listesinde açma / silme tuşlarını görüntüle"
+    "message": "Oturum listesinde aç / sil düğmeleri görüntülensin"
   },
   "isShowOpenButtonsCaptionLabel": {
-    "message": "İmleç oturum listesinin üzerindeyken açma / silme tuşlarını görüntüleyin."
+    "message": "İmleç oturum listesinin üzerindeyken aç / sil düğmeleri görüntülenir."
   },
   "sizeLabel": {
     "message": "Boyut"
   },
   "popupSizeCaptionLabel": {
-    "message": "Pop-up'ın boyutunu belirtin."
+    "message": "Açılan pencere boyutunu belirtin."
   },
   "widthLabel": {
     "message": "Genişlik"
@@ -576,85 +588,88 @@
     "message": "Yükseklik"
   },
   "sidebarWidthLabel": {
-    "message": "Kenar çubuğu genişliği"
+    "message": "Yan çubuk genişliği"
   },
   "isSessionListOpenInTabLabel": {
-    "message": "Oturum listesini sekmede aç"
+    "message": "Oturum listesi sekmede açılsın"
   },
   "isSessionListOpenInTabCaptionLabel": {
-    "message": "Araç çubuğundaki buton tıklandığında oturum listesini sekmede açın."
+    "message": "Araç çubuğundaki düğmeye tıklandığında oturum listesi sekmede açılır."
   },
   "themeLabel": {
-    "message": "Theme"
+    "message": "Tema"
   },
   "themeCaptionLabel": {
-    "message": "Specify the color scheme."
+    "message": "Renk temasını belirtin."
   },
   "lightLabel": {
-    "message": "Light"
+    "message": "Açık"
   },
   "darkLabel": {
-    "message": "Dark"
+    "message": "Koyu"
+  },
+  "systemLabel": {
+    "message": "System"
   },
   "otherLabel": {
     "message": "Diğer"
   },
   "isShowOptionsPageWhenUpdatedLabel": {
-    "message": "Güncelleme sırasında seçenek sayfasını görüntüle"
+    "message": "Güncelleme sırasında seçenek sayfası görüntülensin"
   },
   "isShowOptionsPageWhenUpdatedCaptionLabel": {
-    "message": "Sekme Oturum Yöneticisi güncellendiğinde seçenekler sayfasını görüntüleyin. Güncelleme içeriğini hızlı bir şekilde öğrenebilirsiniz."
+    "message": "Tab Session Manager güncellendiğinde seçenekler sayfası görüntülenir. Güncelleme içeriğini hızlıca öğrenebilirsiniz."
   },
   "NotificationOnUpdateLabel": {
-    "message": "Sekme Oturum Yöneticisi güncellendi!"
+    "message": "Tab Session Manager güncellendi!"
   },
   "seeMoreLabel": {
-    "message": "Daha Fazlasını Gör"
+    "message": "Daha fazlasını gör"
   },
   "NotificationOnUpdateCaptionLabel": {
     "message": "Güncelleme bilgilerini görüntülemek için tıklayın."
   },
   "isDebugModeLabel": {
-    "message": "Hata ayıklama modunu etkinleştir"
+    "message": "Hata ayıklama kipi açılsın"
   },
   "isDebugModeCaptionLabel": {
-    "message": "Hata ayıklama modu etkin olduğunda, sistem günlüğü hata ayıklayıcısına verilir."
+    "message": "Hata ayıklama kipi açıldığında, günlük kayıtları hata ayıklayıcıya gönderilir."
   },
   "exportSettingsLabel": {
-    "message": "Export settings"
+    "message": "Ayarları dışa aktarma"
   },
   "exportSettingsCaptionLabel": {
-    "message": "Save the settings as a json file on the computer."
+    "message": "Ayarlar JSON dosyası olarak bilgisayar üzerine kaydedilir."
   },
   "importSettingsLabel": {
-    "message": "Import Settings"
+    "message": "Ayarları içe aktarma"
   },
   "importSettingsCaptionLabel": {
-    "message": "Load the settings file saved on the computer."
+    "message": "Bilgisayara kaydedilmiş ayarlar dosyası içe aktarılır."
   },
   "resetSettingsLabel": {
-    "message": "Ayarları sıfırla"
+    "message": "Ayarları sıfırlama"
   },
   "resetSettingsCaptionLabel": {
-    "message": "Tüm ayarları varsayılana sıfırla."
+    "message": "Tüm ayarlar varsayılan değerlerine sıfırlanır."
   },
   "resetSettingsButtonLabel": {
     "message": "Sıfırla"
   },
   "importLabel": {
-    "message": "Oturumları al"
+    "message": "Oturumları içe aktarma"
   },
   "importCaptionLabel": {
-    "message": "Load sessions saved on the computer and add them to the session List."
+    "message": "Bilgisayarda kayıtlı oturumlar yüklenir ve oturum listesine eklenir."
   },
   "importCaptionLabel2": {
-    "message": "Supported files:"
+    "message": "Desteklenen dosyalar:"
   },
   "importCaptionLabel3": {
-    "message": "How to import sessions from other extensions"
+    "message": "Diğer eklentilerdeki oturumlar nasıl içe aktarılır"
   },
   "importButtonLabel": {
-    "message": "Gözat..."
+    "message": "Göz at..."
   },
   "importSaveButtonLabel": {
     "message": "İçe aktar"
@@ -663,25 +678,25 @@
     "message": "Temizle"
   },
   "urlImportLabel": {
-    "message": "URL listesini içe aktar"
+    "message": "Adres listesini içe aktarma"
   },
   "urlImportCaptionLabel": {
-    "message": "URL listesinden bir oturum oluşturun ve oturum listesine ekleyin.<br>Format: &lt;URL&gt; &lt;sayfa başlığı (isteğe bağlı)&gt;"
+    "message": "Adres listesinden bir oturum oluşturulur ve oturum listesine eklenir.<br>Biçim: &lt;Adres&gt; &lt;sayfa başlığı (isteğe bağlı)&gt;"
   },
   "exportLabel": {
-    "message": "Oturumları dışa aktar"
+    "message": "Oturumları dışa aktarma"
   },
   "exportCaptionLabel": {
-    "message": "Tüm oturumları bilgisayara kaydet."
+    "message": "Tüm oturumlar bilgisayara kaydedilir."
   },
   "exportButtonLabel": {
-    "message": "Dışa Aktar"
+    "message": "Dışa aktar"
   },
   "removeSessionsLabel": {
     "message": "Oturumları sil"
   },
   "removeSessionsCaptionLabel": {
-    "message": "Tüm oturumları sil."
+    "message": "Tüm oturumlar silinir."
   },
   "removeSessionsButtonLabel": {
     "message": "Sil"
@@ -690,7 +705,7 @@
     "message": "Klavye kısayolları"
   },
   "setKeyboardShortCutsMessage": {
-    "message": "Klavye kısayollarını ayarlayın."
+    "message": "Klavye kısayollarını ayarlar."
   },
   "typeShortcutMessage": {
     "message": "Bir kısayol yazın"
@@ -699,22 +714,22 @@
     "message": "Bir harf yazın"
   },
   "includeModifierKeysMessage": {
-    "message": "Ctrl veya Alt’ı dahil et"
+    "message": "Ctrl veya Alt ekleyin"
   },
   "includeMacModifierKeysMessage": {
-    "message": "Command tuşunu, Ctrl veya Alt'ı dahil edin"
+    "message": "Command, Ctrl veya Alt ekleyin"
   },
   "invalidLetterMessage": {
     "message": "Harf kullanılamaz"
   },
   "invalidShortcutMessage": {
-    "message": "Kısayol kullanılamaz"
+    "message": "Bu kısayol kullanılamaz"
   },
   "openPopupDescription": {
     "message": "Araç çubuğu açılır penceresini aç"
   },
   "saveCurrentWindowDescription": {
-    "message": "Oturumu kaydet (yalnızca mevcut pencere)"
+    "message": "Oturumu kaydet (yalnızca geçerli pencere)"
   },
   "saveAllWindowDescription": {
     "message": "Oturumu kaydet (tüm pencereler)"
@@ -735,40 +750,40 @@
     "message": "Lisans"
   },
   "donationLabel": {
-    "message": "Lütfen bir bağış yapın"
+    "message": "Lütfen bağış yapın"
   },
   "donationCaptionLabel": {
-    "message": "Sekme Oturum Yöneticisi'ni kullandığınız için teşekkürler.<br>Desteğiniz eklentiyi geliştirmem için büyük bir teşvik olacak.<br>Sekme Oturum Yöneticisi'ni beğendiyseniz, bağış yapmayı dikkate alırsanız memnun olurum."
+    "message": "Tab Session Manager eklentisini kullandığınız için teşekkürler.<br>Desteğiniz eklentiyi geliştirmem için büyük bir teşvik olacak.<br>Tab Session Manager eklentisini beğendiyseniz, bağış yapmayı değerlendirin."
   },
   "amazonTitleLabel": {
-    "message": "amazon.co.jp Hediye Kartları"
+    "message": "amazon.co.jp hediye kartları"
   },
   "sponsorsLabel": {
-    "message": "Sponsors"
+    "message": "Destekleyenler"
   },
   "addonPageLabel": {
     "message": "Eklenti sayfası"
   },
   "extensionPageLabel": {
-    "message": "Uzantı sayfası"
+    "message": "Eklenti sayfası"
   },
   "firefoxLabel": {
-    "message": "Firefox Add-ons"
+    "message": "Firefox eklentileri"
   },
   "chromeLabel": {
-    "message": "Chrome Web Store"
+    "message": "Chrome web mağazası"
   },
   "edgeLabel": {
-    "message": "Edge Add-ons"
+    "message": "Edge eklentileri"
   },
   "privacyPolicyLabel": {
-    "message": "Gizlilik Politikası"
+    "message": "Gizlilik ilkesi"
   },
   "importMessage": {
     "message": "Oturumlar içe aktarıldı."
   },
   "readFailedMessage": {
-    "message": "Okuma başarısız oldu"
+    "message": "Okunamadı"
   },
   "warningRemoveAllMessage": {
     "message": "Tüm oturumlar silinecek. Emin misiniz?"
@@ -786,7 +801,7 @@
     "message": "Bu sayfa Tab Session Manager tarafından açılamaz."
   },
   "copyUrlLabel": {
-    "message": "URL adresini kopyala"
+    "message": "Adresi kopyala"
   },
   "copiedLabel": {
     "message": "Kopyalandı."

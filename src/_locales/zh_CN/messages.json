@@ -59,6 +59,12 @@
   "zToALabel": {
     "message": "字母倒序"
   },
+  "tabsDesLabel": {
+    "message": "标签页最多"
+  },
+  "tabsAscLabel": {
+    "message": "标签页最少"
+  },
   "searchBarPlaceholder": {
     "message": "按会话或标签页名称搜索"
   },
@@ -90,19 +96,19 @@
     "message": "还原"
   },
   "failedDeleteSessionLabel": {
-    "message": "删除会话失败。"
+    "message": "会话删除失败。"
   },
   "failedDeleteSessionWindowLabel": {
-    "message": "删除会话窗口失败。"
+    "message": "会话窗口删除失败。"
   },
   "failedDeleteSessionTabLabel": {
-    "message": "删除会话标签失败。"
+    "message": "会话标签删除失败。"
   },
   "sessionSavedLabel": {
     "message": "会话已保存。"
   },
   "failedSaveSessionLabel": {
-    "message": "保存会话失败。"
+    "message": "会话保存失败。"
   },
   "cancelLabel": {
     "message": "取消"
@@ -201,10 +207,10 @@
     "message": "创建会话副本"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "跟踪窗口更改"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "删除跟踪"
   },
   "registerStartupLabel": {
     "message": "注册为启动会话"
@@ -291,10 +297,10 @@
     "message": "不显示惰性加载标签的 favicon。"
   },
   "isRestoreWindowPositionLabel": {
-    "message": "还原窗口位置大小"
+    "message": "还原窗口位置"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "还原会话时，同时还原窗口的位置与大小。"
+    "message": "打开会话时还原窗口的位置和大小。"
   },
   "startupLabel": {
     "message": "启动"
@@ -318,16 +324,16 @@
     "message": "什么也不做"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "跟踪会话"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "跟踪中"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "跟踪新打开的窗口"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "在跟踪会话中打开新窗口时，将其加入跟踪。"
   },
   "ifAutoSaveLabel": {
     "message": "定期保存会话"
@@ -339,10 +345,10 @@
     "message": "间隔（分钟）"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "最小值为 0.1"
+    "message": "最小值为 0.5"
   },
   "autoSaveLimitLabel": {
-    "message": "最大数量"
+    "message": "最大保存数量"
   },
   "autoSaveLimitCaptionLabel": {
     "message": "（以此种方式）自动保存的会话的最大数量。"
@@ -354,10 +360,16 @@
     "message": "保存仅关闭单个窗口的会话。"
   },
   "autoSaveWhenCloseLimitLabel": {
-    "message": "最大数量"
+    "message": "最大保存数量"
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "（以此种方式）自动保存的会话的最大数量。"
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "退出浏览器时保存会话"
@@ -369,7 +381,7 @@
     "message": "最大保存数量"
   },
   "autoSaveWhenExitBrowserCaptionLabel": {
-    "message": "会话保存最大数量（以此方式）。"
+    "message": "（以此方式）保存会话的最大数量。"
   },
   "useTabTitleforAutoSaveLabel": {
     "message": "使用页面标题作为自动保存会话的名称"
@@ -486,7 +498,7 @@
     "message": "保存标签页组"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "保存和还原标签页组的状态。要启用此功能，您需要安装以下扩展。"
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "为还原标签的树状结构，需要等待一段时间才能打开标签页。若标签树未能正确还原，则增高此值。"
@@ -501,7 +513,7 @@
     "message": "云同步"
   },
   "enabledCloudSyncLabel": {
-    "message": "开启云同步（Beta）"
+    "message": "启用云同步（Beta）"
   },
   "enabledCloudSyncCaptionLabel": {
     "message": "保存会话到 Google Drive™ 并与其它计算机同步。"
@@ -543,7 +555,7 @@
     "message": "在云同步时上传/下载自动保存的会话。"
   },
   "popupLabel": {
-    "message": "弹出面板"
+    "message": "弹出窗口"
   },
   "openButtonBehaviorLabel": {
     "message": "打开按钮行为"
@@ -596,6 +608,9 @@
   "darkLabel": {
     "message": "深色"
   },
+  "systemLabel": {
+    "message": "System"
+  },
   "otherLabel": {
     "message": "其它"
   },
@@ -612,7 +627,7 @@
     "message": "查看更多"
   },
   "NotificationOnUpdateCaptionLabel": {
-    "message": "点击查看更新信息"
+    "message": "点击查看更新信息。"
   },
   "isDebugModeLabel": {
     "message": "开启调试模式"
@@ -624,22 +639,22 @@
     "message": "导出配置"
   },
   "exportSettingsCaptionLabel": {
-    "message": "将配置保存为json 文件"
+    "message": "将配置保存为 json 文件。"
   },
   "importSettingsLabel": {
     "message": "导入配置"
   },
   "importSettingsCaptionLabel": {
-    "message": "读取已保存的配置文件"
+    "message": "读取已保存的配置文件。"
   },
   "resetSettingsLabel": {
     "message": "恢复默认设置"
   },
   "resetSettingsCaptionLabel": {
-    "message": "将所有设置恢复为默认值"
+    "message": "将所有设置恢复为默认值。"
   },
   "resetSettingsButtonLabel": {
-    "message": "恢复"
+    "message": "重置"
   },
   "importLabel": {
     "message": "导入会话"

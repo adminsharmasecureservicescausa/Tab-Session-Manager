@@ -6,6 +6,7 @@ Thank you to the awesome backers who supported Tab Session Manager!
 [<img src="other/promotion/badges/paypal.png" alt="Check out with PayPal">](https://www.paypal.me/sienoriExt)
 
 ## Backers via Patreon
+
 - level1imp
 - alberto bursi
 - Ronald Averyt
@@ -61,7 +62,7 @@ Thank you to the awesome backers who supported Tab Session Manager!
 - Concy
 - Joshua Hough
 - Johnny
-- mgulick  
+- mgulick
 - Ian Griffiths
 - atti710f
 - Ken Montague
@@ -69,14 +70,14 @@ Thank you to the awesome backers who supported Tab Session Manager!
 - TheoUnderStars
 - Petr Korolev
 - Shigeru Tanaka
-- boistordu 
+- boistordu
 - Louis Opter
 - Laura Manson
 - Ryan Reedy
 - Phaze
 - Максим
 - László Dr. Gerő
-- Dania.m 
+- Dania.m
 - ChrigiGee
 - Roger Fajman
 - Sebastian Fohler
@@ -126,4 +127,104 @@ Thank you to the awesome backers who supported Tab Session Manager!
 - Mariano Absatz
 - David Hajek
 - Steve Walsh
-
+- Richard McClintock, Sr.
+- Chris Bolton
+- Haviland Wright
+- empty_child
+- Love Lain
+- Paul Suh
+- Adrien de Pierres
+- Joel Carver
+- Noah
+- Antonio Narvaez
+- Frank
+- Sondra Maze Ladd
+- Ed Cummings
+- Michael Maor
+- sd361106
+- Rajvigneswaran Kaneysan
+- Alvaro Díaz Ruelas
+- amagikuser
+- Cameron Wetzel
+- Glenroy walker
+- Bobbi Mason
+- Bionic Knee
+- Redno FPV
+- Vasil Kolev
+- Rachel Carr
+- Jack Leonard
+- Jay Rice
+- Eyüp deniz Taşdelen
+- Mladen Fernežir
+- Archer36
+- Tony Pujals
+- Rick Duggan
+- Dave Badia
+- Thumbsy
+- VerdantSkies
+- Eddie Kero
+- Nils Ackermann
+- Indiaminah Lawrence
+- Gaspar Ghostie
+- Mitchell Marks
+- Noah Andrews
+- Oli
+- Willis Hernandez
+- Jack
+- Yvonne Wilson
+- Mal Den
+- Chris Coetzee
+- Raif Derin Esmer
+- Ryan Swift
+- Kaisa Knutson
+- Nunyabizniss
+- Jimmy
+- cherubino
+- Tom Fools
+- AgroCrypto Labs LLC
+- Heath Holcomb
+- Adrian
+- Mitchell Marks
+- LocustSwarm
+- mumeiyamibito
+- Joachim Fuglsang-Frederiksen
+- 淳一 吉田
+- Bren Letson
+- Sai
+- Jon Mulligan
+- Winter Perry
+- leisa kaleid
+- Omegaomelet
+- U D
+- MikeDNC
+- Emma Kovak
+- longIdiot
+- Jan
+- HarleyCheshire
+- Lionel L.
+- Ethan Cheng
+- Ἐπίκουρος
+- Wolfgang Scherer
+- mydarkstar
+- Erin Almaz
+- Nico Kokonas
+- Sean Lynch
+- Matt Hilden
+- Tomaz Strukelj
+- Sam
+- Tristan
+- Conner Goldsmith
+- Preston A. Rickwood
+- Jay Dhanoa
+- Reso
+- bruno bond
+- Karis Wiewiurkaris
+- MikeV
+- fins.right
+- breadwrap
+- Lars Nordstrøm
+- Karl Klingler
+- Peter L
+- Den Naka
+- janeDoe
+- Veggieleezy 

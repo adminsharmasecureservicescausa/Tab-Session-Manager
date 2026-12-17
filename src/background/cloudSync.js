@@ -75,7 +75,7 @@ const syncStatus = {
   upload: "upload",
   delete: "delete",
   complete: "complete",
-  signInRequired: "signInRequired",
+  signInRequired: "signInRequired"
 };
 
 let currentSyncStatus = {
@@ -93,7 +93,7 @@ const updateSyncStatus = (status, progress = 0, total = 0) => {
   if (status !== syncStatus.none) {
     browser.runtime
       .sendMessage({ message: "updateSyncStatus", syncStatus: currentSyncStatus })
-      .catch(() => { });
+      .catch(() => {});
   }
 };
 
@@ -169,6 +169,7 @@ export const syncCloudAuto = () => {
   const enabledAutoSync = getSettings("enabledAutoSync");
   if (!(isLoggedIn && enabledAutoSync)) return;
 
+  // 起動時またはセッション保存時に呼び出されるため、10秒以内にServiceWorkerが停止することはない想定
   clearTimeout(autoSyncTimer);
   autoSyncTimer = setTimeout(async () => {
     try {

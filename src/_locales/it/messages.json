@@ -59,6 +59,12 @@
   "zToALabel": {
     "message": "Z-A"
   },
+  "tabsDesLabel": {
+    "message": "Più schede"
+  },
+  "tabsAscLabel": {
+    "message": "Meno schede"
+  },
   "searchBarPlaceholder": {
     "message": "Cerca per sessione o nome scheda"
   },
@@ -201,10 +207,10 @@
     "message": "Fai una copia della sessione"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Monitora i cambiamenti della finestra"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "Elimina monitoraggio"
   },
   "registerStartupLabel": {
     "message": "Registra per l'avvio"
@@ -291,10 +297,10 @@
     "message": "L'icona delle schede con caricamento posticipato non verrà mostrata."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "Ripristina posizione delle finestre"
+    "message": "Ripristina posizione finestra"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Ripristina la posizione e la dimensione delle finestre durante l'apertura di una sessione."
+    "message": "Ripristina la posizione e la dimensione della finestra durante l'apertura di una sessione."
   },
   "startupLabel": {
     "message": "Avvio"
@@ -318,16 +324,16 @@
     "message": "Non fare nulla"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Monitoraggio sessione"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "Monitoraggio"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Monitora le nuove finestre aperte"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Quando una nuova finestra viene aperta all'interno di una sessione monitorata, includila nel monitoraggio."
   },
   "ifAutoSaveLabel": {
     "message": "Salva la sessione regolarmente"
@@ -339,7 +345,7 @@
     "message": "Intervallo (minuti)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Valore minimo 0.1"
+    "message": "Valore minimo 0.5"
   },
   "autoSaveLimitLabel": {
     "message": "Numero massimo salvato"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "Numero massimo di sessioni salvate (in questa modalità)."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "Salva la sessione all'uscita del browser"
@@ -486,7 +498,7 @@
     "message": "Salva gruppi di schede"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Salva e ripristina lo stato dei gruppi di schede. Per abilitare questa funzione, devi installare la seguente estensione."
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "Per ripristinare lo stato dell'alberatura, è necessario un tempo d'attesa per aprire la scheda. Aumenta questo valore se l'alberatura non viene ripristinata correttamente."
@@ -595,6 +607,9 @@
   },
   "darkLabel": {
     "message": "Scuro"
+  },
+  "systemLabel": {
+    "message": "System"
   },
   "otherLabel": {
     "message": "Altro"

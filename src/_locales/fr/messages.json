@@ -59,6 +59,12 @@
   "zToALabel": {
     "message": "Z-A"
   },
+  "tabsDesLabel": {
+    "message": "Most tabs"
+  },
+  "tabsAscLabel": {
+    "message": "Fewest tabs"
+  },
   "searchBarPlaceholder": {
     "message": "Rechercher par nom de session ou d’onglet"
   },
@@ -174,13 +180,13 @@
     "message": "Ouvrir la session dans une nouvelle fenêtre."
   },
   "openInCurrentWindowLabel": {
-    "message": "Ouvrir dans la fenêtre actuelle"
+    "message": "Ouvrir et fermer les autres fenêtres"
   },
   "openInCurrentWindowCaptionLabel": {
     "message": "Ouvrir la session dans la fenêtre actuelle. Les autres fenêtres et tous les onglets seront fermés."
   },
   "addToCurrentWindowLabel": {
-    "message": "Ajouter à la fenêtre en cours"
+    "message": "Ajouter les onglets à la fenêtre en cours"
   },
   "addToCurrentWindowCaptionLabel": {
     "message": "Ajouter les onglets à la fenêtre actuelle. Si la session contient plusieurs fenêtres, l’ouvrir dans une nouvelle fenêtre."
@@ -201,10 +207,10 @@
     "message": "Faire une copie de la session"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Surveiller les changements de fenêtre"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "Arrêter la surveillance"
   },
   "registerStartupLabel": {
     "message": "Ajouter au démarrage"
@@ -294,7 +300,7 @@
     "message": "Rétablir la position de la fenêtre"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Rétablir la position et la taille de la fenêtre à l'ouverture de la session."
+    "message": "Rétablir la position et la taille de la fenêtre à l’ouverture de la session."
   },
   "startupLabel": {
     "message": "Démarrage"
@@ -318,16 +324,16 @@
     "message": "Ne rien faire"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Surveillance de la session"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "Surveillée"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Surveiller les nouvelles fenêtres"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Lorsqu’une nouvelle fenêtre est ouverte dans une session surveillée, l’inclure dans la surveillance."
   },
   "ifAutoSaveLabel": {
     "message": "Enregistrer régulièrement la session"
@@ -339,7 +345,7 @@
     "message": "Intervalle (minutes)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Valeur minimale 0.1"
+    "message": "Minimum value 0.5"
   },
   "autoSaveLimitLabel": {
     "message": "Nombre maximum enregistrées"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "Nombre maximal de sessions enregistrées de cette façon."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "Sauvegarder la session lors de la fermeture du navigateur"
@@ -486,7 +498,7 @@
     "message": "Sauvegarder les groupes d’onglet"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Enregistrer et restaurer l’état des groupes d’onglets. Pour activer cette fonctionnalité, vous devez installer l’extension suivante."
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "Pour restaurer l’état de l’arborescence, un temps d’attente est nécessaire pour ouvrir l’onglet. Augmentez cette valeur si l’arborescence n’est pas restaurée correctement."
@@ -540,7 +552,7 @@
     "message": "Synchroniser les sessions autosauvegardées"
   },
   "includesAutoSaveToSyncCaptionLabel": {
-    "message": "Téléverser et télécharger dans le nuage de synchronisation les sessions enregistrées automatiquement."
+    "message": "Charger / télécharger via une synchronisation cloud les sessions enregistrées automatiquement."
   },
   "popupLabel": {
     "message": "Pop-up"
@@ -596,6 +608,9 @@
   "darkLabel": {
     "message": "Sombre"
   },
+  "systemLabel": {
+    "message": "System"
+  },
   "otherLabel": {
     "message": "Autre"
   },
@@ -645,13 +660,13 @@
     "message": "Importer des sessions"
   },
   "importCaptionLabel": {
-    "message": "Load sessions saved on the computer and add them to the session List."
+    "message": "Charger des sessions enregistrées sur l'ordinateur et les ajouter à la liste des sessions."
   },
   "importCaptionLabel2": {
-    "message": "Supported files:"
+    "message": "Fichiers pris en charge :"
   },
   "importCaptionLabel3": {
-    "message": "How to import sessions from other extensions"
+    "message": "Comment importer des sessions d'autres extensions"
   },
   "importButtonLabel": {
     "message": "Parcourir..."
@@ -711,7 +726,7 @@
     "message": "Ce raccourci ne peut pas être utilisé"
   },
   "openPopupDescription": {
-    "message": "Ouvrir la barre d’outil surgissante"
+    "message": "Ouvrir la fenêtre surgissante de la barre d'outils"
   },
   "saveCurrentWindowDescription": {
     "message": "Enregistrer la session (uniquement la fenêtre active)"

@@ -59,6 +59,12 @@
   "zToALabel": {
     "message": "ת-א"
   },
+  "tabsDesLabel": {
+    "message": "Most tabs"
+  },
+  "tabsAscLabel": {
+    "message": "Fewest tabs"
+  },
   "searchBarPlaceholder": {
     "message": "שמור לפי שם פעילות או כרטיסיה"
   },
@@ -291,10 +297,10 @@
     "message": "ה-favicon של הכרטיסיה הנטענת באופן עצל אינה מוצגת."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "שחזר את מיקום חלונות"
+    "message": "Restore window's position"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "שחזר את מיקום וגודל החלונות בעת פתיחת הפעילות."
+    "message": "Restore window's position and size when opening session."
   },
   "startupLabel": {
     "message": "הפעלה"
@@ -339,7 +345,7 @@
     "message": "מרווח (דקות)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "ערך מינימלי 0.1"
+    "message": "Minimum value 0.5"
   },
   "autoSaveLimitLabel": {
     "message": "מספר מירבי לשמירה"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "מספר מרבי של פעילויות שנשמרו (בדרך זו)."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "שמור את הפעילות בעת סגירת הדפדפן"
@@ -486,7 +498,7 @@
     "message": "Save tab groups"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Save and restore the state of tab groups. To enable this feature, you need to install the following extension."
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "כדי לשחזר את מצב העץ, נדרש זמן המתנה לפתיחת הכרטיסיה. הגדל ערך זה אם העץ אינו משוחזר כהלכה."
@@ -595,6 +607,9 @@
   },
   "darkLabel": {
     "message": "Dark"
+  },
+  "systemLabel": {
+    "message": "System"
   },
   "otherLabel": {
     "message": "אחר"

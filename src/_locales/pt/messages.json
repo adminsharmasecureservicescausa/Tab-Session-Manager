@@ -24,7 +24,7 @@
     "message": "Inserir nome da sessão"
   },
   "saveSessionLabel": {
-    "message": "Salvar uma sessão"
+    "message": "Salvar sessão"
   },
   "saveAllWindowsLabel": {
     "message": "Salvar todas as janelas"
@@ -58,6 +58,12 @@
   },
   "zToALabel": {
     "message": "Z-A"
+  },
+  "tabsDesLabel": {
+    "message": "Maioria das abas"
+  },
+  "tabsAscLabel": {
+    "message": "Menos abas"
   },
   "searchBarPlaceholder": {
     "message": "Buscar por sessão ou nome da aba"
@@ -201,10 +207,10 @@
     "message": "Fazer uma cópia da sessão"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Monitorar mudanças na janela"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "Excluir monitoração"
   },
   "registerStartupLabel": {
     "message": "Adicionar a inicialização"
@@ -258,7 +264,7 @@
     "message": "Atalhos"
   },
   "informationLabel": {
-    "message": "Informação"
+    "message": "Informações"
   },
   "generalLabel": {
     "message": "Geral"
@@ -291,10 +297,10 @@
     "message": "O favicon da guia em carregamento lento não é exibido."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "Restaurar posição das janelas"
+    "message": "Restaurar posição da janela"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Restaurar as posições e tamanhos das janelas ao abrir a sessão."
+    "message": "Recupera posição e tamanho da janela ao abrir sessão."
   },
   "startupLabel": {
     "message": "Inicialização"
@@ -318,16 +324,16 @@
     "message": "Não fazer nada"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Sessão monitorada"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "Monitoração"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Monitorar janelas recém-abertas"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Quando se abre uma janela nova numa sessão monitorada, incluí-la na monitoração."
   },
   "ifAutoSaveLabel": {
     "message": "Salvar a sessão regularmente"
@@ -339,7 +345,7 @@
     "message": "Intervalo (minutos)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Valor mínimo 0.1"
+    "message": "Valor mínimo 0,5"
   },
   "autoSaveLimitLabel": {
     "message": "Número máximo salvo"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "Número máximo de sessões salvas (desta forma)."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Número mínimo de abas"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "Salvar a sessão ao sair do navegador"
@@ -486,7 +498,7 @@
     "message": "Salvar grupos de aba"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Salvar e restaurar o estado dos grupos de aba. Para ativar esta função, deve instalar a seguinte extensão."
+    "message": "Salvar e restaurar o estado dos grupos de guias."
   },
   "tstDelayCaptionLabel": {
     "message": "Para restaurar o estado da árvore, espere o tempo necessário para abrir a aba. Aumente este valor se a árvore não for restaurada corretamente."
@@ -595,6 +607,9 @@
   },
   "darkLabel": {
     "message": "Escuro"
+  },
+  "systemLabel": {
+    "message": "System"
   },
   "otherLabel": {
     "message": "Outros"

@@ -2,9 +2,8 @@ import React, { Component } from "react";
 import browser from "webextension-polyfill";
 import moment from "moment";
 import mozlz4a from "mozlz4a";
-import uuidv4 from "uuid/v4";
+import { v4 as uuidv4 } from "uuid";
 import OptionContainer from "./OptionContainer";
-
 
 const fileOpen = file => {
   if (/(?:\.jsonlz4|\.baklz4)(-\d+)?$/.test(file.name.toLowerCase())) {
@@ -29,12 +28,17 @@ const fileOpen = file => {
       let text = reader.result;
       if (file.name.toLowerCase().endsWith(".json")) {
         // Ignore BOM
-        if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+        if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
         if (!isJSON(text)) return resolve();
 
         let jsonFile = JSON.parse(text);
-        if (isTSM(jsonFile)) return resolve(parseSession(jsonFile));
-        if (isSessionBuddy(jsonFile)) return resolve(convertSessionBuddy(jsonFile));
+        if (isTSM(jsonFile)) {
+          return resolve(parseSession(jsonFile));
+        }
+        if (isSessionBuddy(jsonFile)) {
+          return resolve(convertSessionBuddy(jsonFile));
+        }
+
         return resolve();
       }
 
@@ -108,8 +112,26 @@ const parseSession = file => {
 };
 
 const isSessionBuddy = file => {
-  const correctKeys = ["type", "generated", "created", "id", "gid", "windows"];
-  return file.hasOwnProperty("sessions") && correctKeys.every(key => file.sessions[0].hasOwnProperty(key));
+  const currentKeys = ["generated", "type", "windows"];
+  const previousKeys = ["created", "generated", "gid", "id", "type", "windows"];
+  const savedKeys = ["created", "generated", "gid", "id", "modified", "name", "type", "windows"];
+  if (file.hasOwnProperty("sessions")) {
+    return file.sessions.every(session => {
+      if (session.type == "current") {
+        return currentKeys.every(key => session.hasOwnProperty(key));
+      }
+      if (session.type == "previous") {
+        return previousKeys.every(key => session.hasOwnProperty(key));
+      }
+      if (session.type == "saved") {
+        return savedKeys.every(key => session.hasOwnProperty(key));
+      }
+
+      return false;
+    });
+  } else {
+    return false;
+  }
 };
 
 const convertSessionBuddy = file => {
@@ -121,10 +143,10 @@ const convertSessionBuddy = file => {
       windowsInfo: {},
       tabsNumber: 0,
       name: SBSession?.name || "Unnamed Session",
-      date: moment(SBSession.created).valueOf(),
+      date: moment(SBSession?.created || new Date()).valueOf(),
       lastEditedTime: Date.now(),
       tag: [],
-      sessionStartTime: moment(SBSession.generated).valueOf(),
+      sessionStartTime: moment(SBSession?.generated || new Date()).valueOf(),
       id: uuidv4()
     };
 
@@ -187,7 +209,7 @@ const convertSessionManager = file => {
 
 const convertMozLz4Sessionstore = async file => {
   const mozSession = JSON.parse(new TextDecoder().decode(file));
-  if (!(mozSession.version[0] === 'sessionrestore' && mozSession.version[1] === 1)) {
+  if (!(mozSession.version[0] === "sessionrestore" && mozSession.version[1] === 1)) {
     return;
   }
 
@@ -195,7 +217,7 @@ const convertMozLz4Sessionstore = async file => {
   session.windows = {};
   session.windowsNumber = 0;
   session.tabsNumber = 0;
-  session.name = 'sessionstore backup ' + moment(mozSession.session.lastUpdate).toLocaleString();
+  session.name = "sessionstore backup " + moment(mozSession.session.lastUpdate).toLocaleString();
   session.date = mozSession.session.lastUpdate;
   session.lastEditedTime = Date.now();
   session.tag = [];
@@ -216,7 +238,7 @@ const convertMozLz4Sessionstore = async file => {
           url: tab.entries[entryIndex].url,
           title: tab.entries[entryIndex].title,
           favIconUrl: tab.image,
-          discarded: true,
+          discarded: true
         };
       } else {
         // User typed value into URL bar but page was not loaded
@@ -225,10 +247,10 @@ const convertMozLz4Sessionstore = async file => {
           index: index,
           windowId: parseInt(win, 10),
           lastAccessed: tab.lastAccessed,
-          url: 'about:blank#' + tab.userTypedValue,
-          title: 'New Tab',
+          url: "about:blank#" + tab.userTypedValue,
+          title: "New Tab",
           favIconUrl: tab.image,
-          discarded: true,
+          discarded: true
         };
       }
       index++;
@@ -338,14 +360,24 @@ export default class ImportSessionsComponent extends Component {
           id="import"
           title="importLabel"
           captions={["importCaptionLabel", "importCaptionLabel2"]}
-          extraCaption={<p className="caption">
-            - Tab Session Manager (.json)<br />
-            - Session Buddy (.json)<br />
-            - Session Manager (.session)<br />
-            - Firefox Session Store Backup (.jsonlz4 .baklz4)<br />
-            <a href="https://github.com/sienori/Tab-Session-Manager/wiki/Q&A:-How-to-import-sessions-from-other-extensions"
-              target="_blank">{browser.i18n.getMessage("importCaptionLabel3")} </a>
-          </p>}
+          extraCaption={
+            <p className="caption">
+              - Tab Session Manager (.json)
+              <br />
+              - Session Buddy (.json)
+              <br />
+              - Session Manager (.session)
+              <br />
+              - Firefox Session Store Backup (.jsonlz4 .baklz4)
+              <br />
+              <a
+                href="https://github.com/sienori/Tab-Session-Manager/wiki/Q&A:-How-to-import-sessions-from-other-extensions"
+                target="_blank"
+              >
+                {browser.i18n.getMessage("importCaptionLabel3")}{" "}
+              </a>
+            </p>
+          }
           type="file"
           value="importButtonLabel"
           accept=".json, .session, .jsonlz4, .baklz4"
