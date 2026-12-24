@@ -3,6 +3,7 @@ import moment from "moment";
 import log from "loglevel";
 import getSessions from "./getSessions";
 import { getSettings } from "../settings/settings";
+import { init } from "./background";
 
 const logDir = "background/export";
 
@@ -12,28 +13,36 @@ export default async function exportSessions(id = null, folderName = "", isBacku
   if (sessions == undefined) return;
   if (!Array.isArray(sessions)) sessions = [sessions];
 
-  const downloadUrl = URL.createObjectURL(
-    new Blob([JSON.stringify(sessions, null, "  ")], {
-      type: "application/json"
-    })
-  );
+  // セッションが多すぎるとメッセージサイズの制限やパフォーマンス上の問題を引き起こすので、セッションを分割する
+  const sessionsStringSize = JSON.stringify(sessions).length;
+  const MAX_FILE_SIZE = 32 * 1024 * 1024;
+  const chunkSize = Math.ceil(sessionsStringSize / MAX_FILE_SIZE);
+  const chunkSessions = [];
+  for (let i = 0; i < chunkSize; i++) {
+    chunkSessions.push(
+      sessions.slice((i * sessions.length) / chunkSize, ((i + 1) * sessions.length) / chunkSize)
+    );
+  }
 
-  const replacedFolderName = replaceFolderName(folderName);
-  const fileName = generateFileName(sessions, isBackup);
+  for (const [index, chunkSession] of chunkSessions.entries()) {
+    const downloadUrl = await createObjectURL(chunkSession);
+    const replacedFolderName = replaceFolderName(folderName);
+    const fileName = generateFileName(chunkSession, isBackup);
 
-  const downloadId = await browser.downloads
-    .download({
-      url: downloadUrl,
-      filename: `${replacedFolderName}${fileName}.json`,
-      conflictAction: isBackup ? "overwrite" : "uniquify",
-      saveAs: !isBackup
-    })
-    .catch(e => {
-      log.warn(logDir, "exportSessions()", e);
-      URL.revokeObjectURL(downloadUrl);
-    });
+    const downloadId = await browser.downloads
+      .download({
+        url: downloadUrl,
+        filename: `${replacedFolderName}${fileName}${index > 0 ? "_" + index : ""}.json`,
+        conflictAction: isBackup ? "overwrite" : "uniquify",
+        saveAs: !isBackup
+      })
+      .catch(e => {
+        log.warn(logDir, "exportSessions()", e);
+        revokeObjectURL(downloadUrl);
+      });
 
-  if (downloadId) recordDownloadUrl(downloadId, downloadUrl, isBackup);
+    if (downloadId) recordDownloadUrl(downloadId, downloadUrl, isBackup);
+  }
 }
 
 function generateFileName(sessions, isBackup) {
@@ -43,8 +52,7 @@ function generateFileName(sessions, isBackup) {
     const dateText = moment(sessions[0].date).format(getSettings("dateFormat"));
     if (isBackup) fileName = `${dateText} - ${sessions[0].name} ${tagsText} - [${sessions[0].id}]`;
     else fileName = `${sessions[0].name} ${tagsText} - ${dateText}`;
-  }
-  else {
+  } else {
     const sessionLabel = browser.i18n.getMessage("sessionLabel");
     const sessionsLabel = browser.i18n.getMessage("sessionsLabel");
     const sessionsCount = `${sessions.length} ${sessions.length === 1 ? sessionLabel : sessionsLabel}`;
@@ -76,16 +84,18 @@ function replaceFolderName(folderName) {
   return folderName;
 }
 
+// バックアップ開始からダウンロード完了までの間にServiceWorkerは停止しない想定
 let downloadRecords = {};
 
-export const handleDownloadsChanged = (status) => {
+export const handleDownloadsChanged = async status => {
+  await init();
   const downloadUrl = downloadRecords[status.id]?.downloadUrl;
   if (!downloadUrl) return;
 
-  if (status.state?.current === "complete") revokeDownloadUrl(status.id);
+  if (status.state?.current === "complete") await revokeDownloadUrl(status.id);
   if (status?.error?.current === "FILE_FAILED") {
     log.error(logDir, "handleDownloadsChanged()", "failed", status, downloadRecords[status.id]);
-    revokeDownloadUrl(status.id);
+    await revokeDownloadUrl(status.id);
   }
 };
 
@@ -93,9 +103,48 @@ const recordDownloadUrl = (downloadId, downloadUrl, isBackup) => {
   downloadRecords[downloadId] = { downloadUrl, isBackup };
 };
 
-const revokeDownloadUrl = (downloadId) => {
+const revokeDownloadUrl = async downloadId => {
   const { downloadUrl, isBackup } = downloadRecords[downloadId];
   if (isBackup) browser.downloads.erase({ id: downloadId });
-  URL.revokeObjectURL(downloadUrl);
+  revokeObjectURL(downloadUrl);
   delete downloadRecords[downloadId];
+};
+
+const revokeObjectURL = downloadUrl => {
+  if (URL?.revokeObjectURL) {
+    URL.revokeObjectURL(downloadUrl);
+  } else {
+    browser.runtime.sendMessage({
+      message: "offscreen_revokeObjectUrl",
+      downloadUrl: downloadUrl
+    });
+  }
+};
+
+const createObjectURL = async sessions => {
+  if (URL?.createObjectURL) {
+    return URL.createObjectURL(
+      new Blob([JSON.stringify(sessions, null, "  ")], {
+        type: "application/json"
+      })
+    );
+  } else {
+    // ChromeのServiceWorkerではURL.createObjectURLが利用できないため、offscreen経由で生成する
+    const existingContexts = await browser.runtime.getContexts({
+      contextTypes: ["OFFSCREEN_DOCUMENT"],
+      documentUrls: [browser.runtime.getURL("offscreen/index.html")]
+    });
+    if (existingContexts == 0) {
+      await browser.offscreen.createDocument({
+        url: "offscreen/index.html",
+        reasons: ["BLOBS"],
+        justification: "Use URL.createObjectURL"
+      });
+    }
+
+    return await browser.runtime.sendMessage({
+      message: "offscreen_createObjectUrl",
+      sessions: sessions
+    });
+  }
 };

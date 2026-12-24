@@ -59,6 +59,12 @@
   "zToALabel": {
     "message": "Z-A"
   },
+  "tabsDesLabel": {
+    "message": "Meiste Tabs"
+  },
+  "tabsAscLabel": {
+    "message": "Wenigste Tabs"
+  },
   "searchBarPlaceholder": {
     "message": "Suchen nach Sitzungs- oder Tabnamen"
   },
@@ -201,10 +207,10 @@
     "message": "Sitzung kopieren"
   },
   "registerTrackingLabel": {
-    "message": "Track window changes"
+    "message": "Änderungen des Fensters verfolgen"
   },
   "removeTrackingLabel": {
-    "message": "Delete tracking"
+    "message": "Verfolgung löschen"
   },
   "registerStartupLabel": {
     "message": "Zum Start registrieren"
@@ -291,10 +297,10 @@
     "message": "Das Favicon vom verzögert ladenden Tab wird nicht angezeigt."
   },
   "isRestoreWindowPositionLabel": {
-    "message": "Fensterpositionen wiederherstellen"
+    "message": "Fensterposition wiederherstellen"
   },
   "isRestoreWindowPositionCaptionLabel": {
-    "message": "Stelle Fensterposition und -größe wieder her beim Öffnen einer Sitzung."
+    "message": "Position und Größe des Fensters beim Öffnen der Sitzung wiederherstellen."
   },
   "startupLabel": {
     "message": "Autostart"
@@ -318,16 +324,16 @@
     "message": "Nichts machen"
   },
   "trackingSessionLabel": {
-    "message": "Tracking session"
+    "message": "Verfolgungs-Sitzung"
   },
   "trackingLabel": {
-    "message": "Tracking"
+    "message": "Verfolgung"
   },
   "shouldTrackNewWindowLabel": {
-    "message": "Track newly opened windows"
+    "message": "Neu geöffnete Fenster verfolgen"
   },
   "shouldTrackNewWindowCaptionLabel": {
-    "message": "When a new window is opened within a tracking session, include it in the tracking."
+    "message": "Neues Fenster zur Verfolgung hinzufügen, falls es innerhalb einer Verfolgungs-Sitzung geöffnet wird."
   },
   "ifAutoSaveLabel": {
     "message": "Sitzung regelmäßig sichern"
@@ -339,7 +345,7 @@
     "message": "Intervall (Minuten)"
   },
   "autoSaveIntervalCaptionLabel": {
-    "message": "Minimaler Wert 0.1"
+    "message": "Minimaler Wert 0,5"
   },
   "autoSaveLimitLabel": {
     "message": "Maximal gespeicherte Anzahl"
@@ -358,6 +364,12 @@
   },
   "autoSaveWhenCloseCaptionLabel": {
     "message": "Höchstwert der auf diesem Weg gespeicherten Sitzungen."
+  },
+  "autoSaveWhenCloseMinTabsLabel": {
+    "message": "Minimum number of tabs"
+  },
+  "autoSaveWhenCloseMinTabsCaptionLabel": {
+    "message": "When a window is closed, it will only be saved automatically if it has at least this many tabs."
   },
   "ifAutoSaveWhenExitBrowserLabel": {
     "message": "Sitzung speichern, falls der Browser geschlossen wird"
@@ -486,7 +498,7 @@
     "message": "Tab-Gruppen speichern"
   },
   "saveTabGroupsCaptionLabel": {
-    "message": "Speichern und Wiederherstellen des Zustands von Tab-Gruppen. Um diese Funktion zu aktivieren, müssen Sie die folgende Erweiterung installieren."
+    "message": "Save and restore the state of tab groups."
   },
   "tstDelayCaptionLabel": {
     "message": "Um den Zustand der Baumstruktur wiederherzustellen, ist eine gewisse Verzögerung notwendig. Falls die Baumstruktur nicht korrekt wiederhergestellt wird, kann der Wert erhöht werden."
@@ -595,6 +607,9 @@
   },
   "darkLabel": {
     "message": "Dunkel"
+  },
+  "systemLabel": {
+    "message": "System"
   },
   "otherLabel": {
     "message": "Anders"

@@ -3,8 +3,8 @@ import browserInfo from "browser-info";
 import log from "loglevel";
 import { getSettings } from "src/settings/settings";
 import { returnReplaceURL, replacePage } from "./replace.js";
-import { updateTabGroups } from "../common/tabGroups";
-import { isTrackingSession, startTracking } from "./track.js";
+import { updateTabGroups, isEnabledTabGroups } from "../common/tabGroups";
+import { isTrackingSession, setLastFocusedWindowId, startTracking } from "./track.js";
 
 const logDir = "background/open";
 
@@ -25,7 +25,6 @@ export async function openSession(session, property = "openInNewWindow") {
       const firstTab = session.windows[win][Object.keys(session.windows[win])[0]];
       createData.incognito = firstTab.incognito;
 
-
       const isSetPosition =
         getSettings("isRestoreWindowPosition") && session.windowsInfo != undefined;
 
@@ -44,8 +43,25 @@ export async function openSession(session, property = "openInNewWindow") {
             break;
         }
       }
-
-      const currentWindow = await browser.windows.create(createData);
+      let currentWindow;
+      // 開いたウィンドウがトラッキングセッションに追加されるのを防ぐ
+      await setLastFocusedWindowId(browser.windows.WINDOW_ID_NONE);
+      try {
+        currentWindow = await browser.windows.create(createData);
+      } catch (e) {
+        /**
+         * @see https://source.chromium.org/chromium/chromium/src/+/d51682b36adc22496f45a8111358a8bb30914534
+         * @see https://github.com/sienori/Tab-Session-Manager/issues/1057
+         * try to open a window in "safe" mode
+         */
+        currentWindow = await browser.windows.create({
+          ...createData,
+          width: 800,
+          height: 600,
+          top: 0,
+          left: 0
+        });
+      }
 
       if (isSetPosition && session.windowsInfo[win].state == "maximized") {
         browser.windows.update(currentWindow.id, { state: "maximized" });
@@ -68,10 +84,10 @@ export async function openSession(session, property = "openInNewWindow") {
           await openInCurrentWindow();
           break;
         case "openInNewWindow":
-          openInNewWindow();
+          await openInNewWindow();
           break;
         case "addToCurrentWindow":
-          addToCurrentWindow();
+          await addToCurrentWindow();
           break;
       }
     } else {
@@ -85,7 +101,6 @@ const isEnabledOpenerTabId =
   (browserInfo().name == "Chrome" && browserInfo().version >= 18);
 const isEnabledDiscarded = browserInfo().name == "Firefox" && browserInfo().version >= 63;
 const isEnabledOpenInReaderMode = browserInfo().name == "Firefox" && browserInfo().version >= 58;
-const isEnabledTabGroups = browserInfo().name == "Chrome" && browserInfo().version >= 89;
 const isEnabledWindowTitle = browserInfo().name == "Firefox";
 
 //ウィンドウとタブを閉じてcurrentWindowを返す
@@ -113,28 +128,34 @@ const createTabGroups = async (windowId, tabs, tabGroupsInfo) => {
   for (let tab of tabs) {
     if (!(tab.groupId > 0)) continue;
 
-    if (!groups[tab.groupId]) groups[tab.groupId] = {
-      originalGroupId: tab.groupId,
-      tabIds: []
-    };
+    if (!groups[tab.groupId])
+      groups[tab.groupId] = {
+        originalGroupId: tab.groupId,
+        tabIds: []
+      };
     groups[tab.groupId].tabIds.push(tabList[tab.id]);
   }
 
   for (let group of Object.values(groups)) {
-    browser.tabs.group({
-      createProperties: { windowId: windowId },
-      tabIds: group.tabIds
-    }, groupId => {
-      const groupInfo = tabGroupsInfo.find(info => info.id === group.originalGroupId);
-      if (!groupInfo) return;
-      if (getSettings("saveTabGroups")) updateTabGroups(groupId, groupInfo);
-    });
+    browser.tabs.group(
+      {
+        createProperties: { windowId: windowId },
+        tabIds: group.tabIds
+      },
+      groupId => {
+        const groupInfo = tabGroupsInfo.find(info => info.id === group.originalGroupId);
+        if (!groupInfo) return;
+        if (getSettings("saveTabGroupsV2")) updateTabGroups(groupId, groupInfo);
+      }
+    );
   }
 };
 
 const setWindowTitle = (session, windowId, currentWindow) => {
   const windowTitle = session?.windowsInfo?.[windowId]?.title || "";
-  const activeTabTitle = Object.values(session.windows[windowId]).find(window => window.active)?.title;
+  const activeTabTitle = Object.values(session.windows[windowId]).find(
+    window => window.active
+  )?.title;
   const reg = new RegExp("(?<title>.+)" + activeTabTitle, "u");
   const title = windowTitle.match(reg)?.groups?.title;
 
@@ -176,12 +197,12 @@ async function createTabs(session, win, currentWindow, isAddtoCurrentWindow = fa
         if (tabNumber == 1 && !isAddtoCurrentWindow) browser.tabs.remove(firstTabId);
         if (tabNumber == sortedTabs.length) replacePage(currentWindow.id);
       })
-      .catch(() => { });
+      .catch(() => {});
     openedTabs.push(openedTab);
     if (getSettings("ifSupportTst")) await openedTab;
   }
 
-  if (isEnabledTabGroups) {
+  if (isEnabledTabGroups && getSettings("saveTabGroupsV2")) {
     await Promise.all(openedTabs);
     createTabGroups(currentWindow.id, sortedTabs, session.tabGroups || []);
   }
@@ -242,12 +263,7 @@ function openTab(tab, currentWindow, isOpenToLastIndex = false) {
       } else {
         // Chromeのincognitoウィンドウでは拡張機能ページを開けないため
         if (!(browserInfo().name === "Chrome" && currentWindow.incognito)) {
-          createOption.url = returnReplaceURL(
-            "redirect",
-            tab.title,
-            tab.url,
-            tab.favIconUrl
-          );
+          createOption.url = returnReplaceURL("redirect", tab.title, tab.url, tab.favIconUrl);
         }
       }
     }
@@ -255,12 +271,7 @@ function openTab(tab, currentWindow, isOpenToLastIndex = false) {
     //Reader mode
     if (tab.url.startsWith("about:reader?url=")) {
       if (getSettings("ifLazyLoading")) {
-        createOption.url = returnReplaceURL(
-          "redirect",
-          tab.title,
-          tab.url,
-          tab.favIconUrl
-        );
+        createOption.url = returnReplaceURL("redirect", tab.title, tab.url, tab.favIconUrl);
       } else {
         if (isEnabledOpenInReaderMode) createOption.openInReaderMode = true;
         createOption.url = decodeURIComponent(tab.url.slice(17));
@@ -282,13 +293,7 @@ function openTab(tab, currentWindow, isOpenToLastIndex = false) {
         log.warn(logDir, "openTab() tryOpen() replace", e);
         const isRemovedContainer = e.message.startsWith("No cookie store exists with ID");
         if (isRemovedContainer) delete createOption.cookieStoreId;
-        else
-          createOption.url = returnReplaceURL(
-            "open_faild",
-            tab.title,
-            tab.url,
-            tab.favIconUrl
-          );
+        else createOption.url = returnReplaceURL("open_faild", tab.title, tab.url, tab.favIconUrl);
         const newTab = await browser.tabs.create(createOption).catch(e => {
           log.error(logDir, "openTab() tryOpen() create", e);
           reject();
